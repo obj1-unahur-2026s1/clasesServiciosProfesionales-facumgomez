@@ -1,9 +1,37 @@
-import example.pepita
+import empresa.*
+import profesionales.*
+import universidades.*
 
-describe "group of tests for pepita" {
-
-  test "pepita has initial energy" {
-    assert.equals(100, pepita.energy())
+describe "Tests 1er etapa" {
+  method initialize() {
+    empresa.contratarProfesionales([juana, melina, rocio, luciana])
   }
-
+  
+  test "Dos profesionales estudiaron en la Unviversidad Nacional de Rosario" {
+    assert.equals(2, empresa.cuantosEstudiaronEn(unr))
+  }
+  
+  test "Un profesional estudio en Unviversidad Nacional de Hurlingham" {
+    assert.equals(1, empresa.cuantosEstudiaronEn(unahur))
+  }
+  
+  test "Ningun profesional estudio en la Universidad NAcional de San Martin" {
+    assert.equals(0, empresa.cuantosEstudiaronEn(unsam))
+  }
+  
+  test "La unica profesional caro es Rocio" {
+    assert.equals([rocio], empresa.profesionalesMasCaros())
+  }
+  
+  test "Las universidades formadoras son la Universidad NAcional de Rosario, Universidad Nacional del Noroeste y Universidad Nacional de Hurlingham" {
+    assert.equals( [unr, unne, unahur], empresa.universidadesFormadoras())
+  }
+  
+  test "Juana es la prosional más barata" {
+    assert.equals(juana, empresa.profesionalMasBarato())
+  }
+  
+  test "La empresa no es de gente acotada" {
+    assert.notThat(empresa.genteAcotada())
+  }
 }
