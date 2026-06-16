@@ -1,17 +1,9 @@
-object unsam{
-  const property provincia = "Buenos Aires"
-  const property honorariosRecomendados = 3500
-}
-object unr{
-  const property provincia = "Santa Fe"
-  const property honorariosRecomendados = 2800
-}
-object unne{
-  const property provincia = "Corrientes"
-  const property honorariosRecomendados = 4200
+class Universidad{
+  const property provincia 
+  const property honorariosRecomendados 
 }
 
-object unahur{
-  const property provincia = "Buenos Aires"
-  const property honorariosRecomendados = 8800
-}
+const unsam = new Universidad(provincia = "Buenos Aires", honorariosRecomendados = 3500)
+const unr = new Universidad(provincia = "Santa Fe", honorariosRecomendados = 2800)
+const unne = new Universidad(provincia = "Corrientes", honorariosRecomendados = 4200)
+const unahur = new Universidad(provincia = "Buenos Aires", honorariosRecomendados = 8800)

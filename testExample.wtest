@@ -3,35 +3,36 @@ import profesionales.*
 import universidades.*
 
 describe "Tests 1er etapa" {
+  const prosegur = new Empresa(honorarioDePreferencia = 4000)
   method initialize() {
-    empresa.contratarProfesionales([juana, melina, rocio, luciana])
+    prosegur.contratarProfesionales([juana, melina, rocio, luciana])
   }
   
   test "Dos profesionales estudiaron en la Unviversidad Nacional de Rosario" {
-    assert.equals(2, empresa.cuantosEstudiaronEn(unr))
+    assert.equals(2, prosegur.cuantosEstudiaronEn(unr))
   }
   
   test "Un profesional estudio en Unviversidad Nacional de Hurlingham" {
-    assert.equals(1, empresa.cuantosEstudiaronEn(unahur))
+    assert.equals(1, prosegur.cuantosEstudiaronEn(unahur))
   }
   
   test "Ningun profesional estudio en la Universidad NAcional de San Martin" {
-    assert.equals(0, empresa.cuantosEstudiaronEn(unsam))
+    assert.equals(0, prosegur.cuantosEstudiaronEn(unsam))
   }
   
   test "La unica profesional caro es Rocio" {
-    assert.equals([rocio], empresa.profesionalesMasCaros())
+    assert.equals([rocio], prosegur.profesionalesMasCaros())
   }
   
   test "Las universidades formadoras son la Universidad NAcional de Rosario, Universidad Nacional del Noroeste y Universidad Nacional de Hurlingham" {
-    assert.equals( [unr, unne, unahur], empresa.universidadesFormadoras())
+    assert.equals( [unr, unne, unahur], prosegur.universidadesFormadoras())
   }
   
   test "Juana es la prosional más barata" {
-    assert.equals(juana, empresa.profesionalMasBarato())
+    assert.equals(juana, prosegur.profesionalMasBarato())
   }
   
   test "La empresa no es de gente acotada" {
-    assert.notThat(empresa.genteAcotada())
+    assert.notThat(prosegur.genteAcotada())
   }
 }

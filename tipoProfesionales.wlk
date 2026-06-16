@@ -1,8 +1,8 @@
 class VinculadoAUnaUniversidad{
   const property universidad 
 
-  method puedeTrabajarEn()
-  method honorarios()
+  method puedeTrabajarEn() = universidad.provincia()
+  method honorarios() = universidad.honorarios()
   method cobrar(importe){
     universidad.recibirDonacion(importe / 2)
   }
@@ -25,7 +25,7 @@ object asociacionDelLitoral {
 }
 
 class Libre{
-  var recaudado
+  var recaudado = 0
   const property universidad 
   const property puedeTrabajarEn
   const property honorarios
