@@ -11,4 +11,6 @@ object empresa {
 
   method contratar(unProfesional){ profesionales.add(unProfesional) }
   method contratarProfesionales(listaDeProfesionales){ listaDeProfesionales.forEach({p => self.contratar(p)}) }
+
+  method puedeSastifacerAUnSolicitante(solicitante) = profesionales.any({ p => solicitante.puedeSerAtendidoPorUn(p)})  
 }
